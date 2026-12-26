@@ -10,7 +10,7 @@ COPY ./ ./
 
 RUN CGO_ENABLED=0 go build -o /go/bin/composevalidate -trimpath -ldflags="-s -w" .
 
-FROM ghcr.io/regclient/regctl:alpine@sha256:9e642a78893563b4c1d067b7bd2b633a49159811558028ac96218519eb211a24
+FROM ghcr.io/regclient/regctl:alpine@sha256:bf2e879cfff70af635d958c9ad7b7026453f7316545dc358a05715fe9d47c017
 
 COPY --from=build /go/bin/composevalidate /usr/local/bin/
 
